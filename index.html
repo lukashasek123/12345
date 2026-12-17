@@ -25,21 +25,83 @@
     </a-entity>
 
     <!-- ===== SCÉNA: sem patří objekty aplikace (ukázku nahraďte) ===== -->
-    <a-sky color="#a9d8ff"></a-sky>
-    <a-plane rotation="-90 0 0" width="20" height="20" color="#7bb661"></a-plane>
-
-    <!-- Namiř paprskem z ruky a štípni prsty (na PC klik myší) -->
-    <a-box class="clickable" zmen-barvu position="0 1.5 -2.5" color="#e74c3c"></a-box>
-
-    <!-- Stůl s objekty na dosah ruky -->
-    <a-box position="0 0.4 -0.55" width="1" height="0.8" depth="0.4" color="#8d6e63"></a-box>
-    <!-- Chyť rukou -->
-    <a-sphere grabbable zmen-barvu="udalost: uchopeno" position="-0.2 0.9 -0.5" radius="0.07" color="#3498db"></a-sphere>
-    <!-- Tlačítko: zmáčkni ukazováčkem (na PC klik myší) -->
-    <a-cylinder position="0.2 0.81 -0.5" radius="0.075" height="0.02" color="#444"></a-cylinder>
-    <a-cylinder tlacitko zmen-barvu="udalost: dotyk" position="0.2 0.835 -0.5" radius="0.06" height="0.03" color="#f1c40f"></a-cylinder>
-
-    <a-text value="Ahoj VR!" position="0 2.4 -2.5" align="center" width="4" color="#222"></a-text>
+    <a-sky color="#101722"></a-sky>
+    <a-plane rotation="-90 0 0" width="20" height="20" color="#242b35"></a-plane>
+    <a-entity id="hra" game-state>
+      <a-box position="0 0.025 0" width="4" height="0.05" depth="4" color="#343e4a"></a-box>
+      <a-box position="0 2.85 0" width="4.2" height="0.1" depth="4.2" color="#303946"></a-box>
+      <!-- Stěna A: průchod a klikací kovový rám. -->
+      <a-entity class="door" id="dvere-0" position="0 0 -2" rotation="0 0 0">
+        <a-box position="-1.3 1.4 0" width="1.4" height="2.8" depth="0.18" color="#4a535e"></a-box>
+        <a-box position="1.3 1.4 0" width="1.4" height="2.8" depth="0.18" color="#4a535e"></a-box>
+        <a-box position="0 2.4 0" width="1.2" height="0.8" depth="0.18" color="#4a535e"></a-box>
+        <a-box class="clickable" door-control position="-0.66 1.04 0.12" width="0.12" height="2.08" depth="0.24" color="#8593a1"></a-box>
+        <a-box class="clickable" door-control position="0.66 1.04 0.12" width="0.12" height="2.08" depth="0.24" color="#8593a1"></a-box>
+        <a-box class="clickable" door-control position="0 2.06 0.12" width="1.44" height="0.12" depth="0.24" color="#8593a1"></a-box>
+        <a-box class="door-panel" visible="false" position="0 1.025 0.02" width="1.2" height="1.95" depth="0.13" color="#586f80"></a-box>
+        <a-box class="clickable" door-control position="0.94 1.23 0.16" width="0.38" height="0.32" depth="0.14" color="#26323d"></a-box>
+        <a-text class="door-label" value="ZAVRIT" position="0.94 1.23 0.24" align="center" width="2" color="#b9ffcf"></a-text>
+        <a-box class="warning" position="0 2.23 0.15" width="0.28" height="0.12" depth="0.1" material="color: #32e88a; shader: flat"></a-box>
+        <a-text class="score" value="A | 0/10" position="0 2.48 0.16" align="center" width="4" color="#ffffff"></a-text>
+        <a-text class="status" value="PRIPRAV SE" position="0 2.67 0.16" align="center" width="3" color="#c3d3e2"></a-text>
+      </a-entity>
+      <!-- Stěna B: průchod a klikací kovový rám. -->
+      <a-entity class="door" id="dvere-1" position="2 0 0" rotation="0 -90 0">
+        <a-box position="-1.3 1.4 0" width="1.4" height="2.8" depth="0.18" color="#4a535e"></a-box>
+        <a-box position="1.3 1.4 0" width="1.4" height="2.8" depth="0.18" color="#4a535e"></a-box>
+        <a-box position="0 2.4 0" width="1.2" height="0.8" depth="0.18" color="#4a535e"></a-box>
+        <a-box class="clickable" door-control position="-0.66 1.04 0.12" width="0.12" height="2.08" depth="0.24" color="#8593a1"></a-box>
+        <a-box class="clickable" door-control position="0.66 1.04 0.12" width="0.12" height="2.08" depth="0.24" color="#8593a1"></a-box>
+        <a-box class="clickable" door-control position="0 2.06 0.12" width="1.44" height="0.12" depth="0.24" color="#8593a1"></a-box>
+        <a-box class="door-panel" visible="false" position="0 1.025 0.02" width="1.2" height="1.95" depth="0.13" color="#586f80"></a-box>
+        <a-box class="clickable" door-control position="0.94 1.23 0.16" width="0.38" height="0.32" depth="0.14" color="#26323d"></a-box>
+        <a-text class="door-label" value="ZAVRIT" position="0.94 1.23 0.24" align="center" width="2" color="#b9ffcf"></a-text>
+        <a-box class="warning" position="0 2.23 0.15" width="0.28" height="0.12" depth="0.1" material="color: #32e88a; shader: flat"></a-box>
+        <a-text class="score" value="B | 0/10" position="0 2.48 0.16" align="center" width="4" color="#ffffff"></a-text>
+        <a-text class="status" value="PRIPRAV SE" position="0 2.67 0.16" align="center" width="3" color="#c3d3e2"></a-text>
+      </a-entity>
+      <!-- Stěna C: průchod a klikací kovový rám. -->
+      <a-entity class="door" id="dvere-2" position="0 0 2" rotation="0 180 0">
+        <a-box position="-1.3 1.4 0" width="1.4" height="2.8" depth="0.18" color="#4a535e"></a-box>
+        <a-box position="1.3 1.4 0" width="1.4" height="2.8" depth="0.18" color="#4a535e"></a-box>
+        <a-box position="0 2.4 0" width="1.2" height="0.8" depth="0.18" color="#4a535e"></a-box>
+        <a-box class="clickable" door-control position="-0.66 1.04 0.12" width="0.12" height="2.08" depth="0.24" color="#8593a1"></a-box>
+        <a-box class="clickable" door-control position="0.66 1.04 0.12" width="0.12" height="2.08" depth="0.24" color="#8593a1"></a-box>
+        <a-box class="clickable" door-control position="0 2.06 0.12" width="1.44" height="0.12" depth="0.24" color="#8593a1"></a-box>
+        <a-box class="door-panel" visible="false" position="0 1.025 0.02" width="1.2" height="1.95" depth="0.13" color="#586f80"></a-box>
+        <a-box class="clickable" door-control position="0.94 1.23 0.16" width="0.38" height="0.32" depth="0.14" color="#26323d"></a-box>
+        <a-text class="door-label" value="ZAVRIT" position="0.94 1.23 0.24" align="center" width="2" color="#b9ffcf"></a-text>
+        <a-box class="warning" position="0 2.23 0.15" width="0.28" height="0.12" depth="0.1" material="color: #32e88a; shader: flat"></a-box>
+        <a-text class="score" value="C | 0/10" position="0 2.48 0.16" align="center" width="4" color="#ffffff"></a-text>
+        <a-text class="status" value="PRIPRAV SE" position="0 2.67 0.16" align="center" width="3" color="#c3d3e2"></a-text>
+      </a-entity>
+      <!-- Stěna D: průchod a klikací kovový rám. -->
+      <a-entity class="door" id="dvere-3" position="-2 0 0" rotation="0 90 0">
+        <a-box position="-1.3 1.4 0" width="1.4" height="2.8" depth="0.18" color="#4a535e"></a-box>
+        <a-box position="1.3 1.4 0" width="1.4" height="2.8" depth="0.18" color="#4a535e"></a-box>
+        <a-box position="0 2.4 0" width="1.2" height="0.8" depth="0.18" color="#4a535e"></a-box>
+        <a-box class="clickable" door-control position="-0.66 1.04 0.12" width="0.12" height="2.08" depth="0.24" color="#8593a1"></a-box>
+        <a-box class="clickable" door-control position="0.66 1.04 0.12" width="0.12" height="2.08" depth="0.24" color="#8593a1"></a-box>
+        <a-box class="clickable" door-control position="0 2.06 0.12" width="1.44" height="0.12" depth="0.24" color="#8593a1"></a-box>
+        <a-box class="door-panel" visible="false" position="0 1.025 0.02" width="1.2" height="1.95" depth="0.13" color="#586f80"></a-box>
+        <a-box class="clickable" door-control position="0.94 1.23 0.16" width="0.38" height="0.32" depth="0.14" color="#26323d"></a-box>
+        <a-text class="door-label" value="ZAVRIT" position="0.94 1.23 0.24" align="center" width="2" color="#b9ffcf"></a-text>
+        <a-box class="warning" position="0 2.23 0.15" width="0.28" height="0.12" depth="0.1" material="color: #32e88a; shader: flat"></a-box>
+        <a-text class="score" value="D | 0/10" position="0 2.48 0.16" align="center" width="4" color="#ffffff"></a-text>
+        <a-text class="status" value="PRIPRAV SE" position="0 2.67 0.16" align="center" width="3" color="#c3d3e2"></a-text>
+      </a-entity>
+      <!-- Jeden nepřítel pro všechny čtyři směry. -->
+      <a-entity id="nepritel" enemy-attack visible="false">
+        <a-box position="0 0.95 0" width="0.48" height="0.65" depth="0.34" color="#b51e35"></a-box>
+        <a-sphere position="0 1.52 0" radius="0.23" color="#ef334b"></a-sphere>
+        <a-box position="-0.09 1.55 0.2" width="0.075" height="0.045" depth="0.035" material="shader: flat; color: #fff0a0"></a-box>
+        <a-box position="0.09 1.55 0.2" width="0.075" height="0.045" depth="0.035" material="shader: flat; color: #fff0a0"></a-box>
+        <a-box position="-0.34 0.92 0" rotation="0 0 -12" width="0.16" height="0.65" depth="0.18" color="#cf263d"></a-box>
+        <a-box position="0.34 0.92 0" rotation="0 0 12" width="0.16" height="0.65" depth="0.18" color="#cf263d"></a-box>
+        <a-box position="-0.13 0.34 0" width="0.19" height="0.62" depth="0.23" color="#962438"></a-box>
+        <a-box position="0.13 0.34 0" width="0.19" height="0.62" depth="0.23" color="#962438"></a-box>
+      </a-entity>
+    </a-entity>
 
   </a-scene>
 </body>
