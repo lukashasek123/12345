@@ -85,3 +85,35 @@ AFRAME.registerComponent('enemy-attack', {
     }
   }
 });
+
+// Restart vrátí hru do výchozího stavu bez opuštění VR.
+AFRAME.registerComponent('restart-control', {
+  init: function () {
+    this.el.addEventListener('click', () => {
+      const root = this.el.parentElement.parentElement;
+      const game = root.components['game-state'];
+      if (!game) return;
+
+      game.score = 0;
+      game.phase = 'waiting';
+      game.nextAttack = null;
+      game.attackStart = 0;
+      game.target = null;
+
+      const enemy = root.querySelector('#nepritel');
+      enemy.setAttribute('visible', false);
+      enemy.object3D.position.set(0, 0, 0);
+      enemy.object3D.rotation.y = 0;
+
+      const names = ['A', 'B', 'C', 'D'];
+      root.querySelectorAll('.door').forEach((door, i) => {
+        door.dataset.closed = 'false';
+        door.querySelector('.door-panel').setAttribute('visible', false);
+        door.querySelector('.door-label').setAttribute('value', 'ZAVRIT');
+        door.querySelector('.warning').setAttribute('material', 'color', '#32e88a');
+        door.querySelector('.score').setAttribute('value', names[i] + ' | 0/10');
+        door.querySelector('.status').setAttribute('value', 'PRIPRAV SE');
+      });
+    });
+  }
+});
